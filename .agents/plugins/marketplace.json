@@ -1,0 +1,20 @@
+{
+  "name": "watch-check-tools",
+  "interface": {
+    "displayName": "Watch Check"
+  },
+  "plugins": [
+    {
+      "name": "watch-check",
+      "source": {
+        "source": "local",
+        "path": "./plugins/watch-check"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
