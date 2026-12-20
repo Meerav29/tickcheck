@@ -7,7 +7,7 @@ from pathlib import Path
 import av
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"plugins"/"watch-check"/"skills"/"watch-check"/"scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"plugins"/"tickcheck"/"skills"/"tickcheck"/"scripts"))
 from timing import offset, drift
 from phase import measure
 from evidence import sample, envelope

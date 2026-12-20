@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "watch-check",
+  "name": "tickcheck",
   "version": "1.0.0",
   "description": "Identify analog watches, read their dials and test timing claims against the available evidence."
 }

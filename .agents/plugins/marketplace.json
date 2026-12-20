@@ -1,14 +1,14 @@
 {
-  "name": "watch-check-tools",
+  "name": "tickcheck-tools",
   "interface": {
-    "displayName": "Watch Check"
+    "displayName": "TickCheck"
   },
   "plugins": [
     {
-      "name": "watch-check",
+      "name": "tickcheck",
       "source": {
         "source": "local",
-        "path": "./plugins/watch-check"
+        "path": "./plugins/tickcheck"
       },
       "policy": {
         "installation": "AVAILABLE",

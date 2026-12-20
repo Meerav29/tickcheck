@@ -1,4 +1,0 @@
-interface:
-  display_name: "Watch Check"
-  short_description: "Check watch readings, offsets and drift from video"
-  default_prompt: "Use $watch-check to check my watches, show the evidence and separate observed drift from daily projections."

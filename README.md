@@ -1,22 +1,22 @@
-# Watch Check
+# TickCheck
 
 Can a short video tell you how much time a watch loses in a day?
 
 I tried it with three watches on a table. The tricky part was separating the time each watch showed, how much it gained or lost during the recording, and what that might mean over a full day.
 
-Watch Check is a skill for ChatGPT and Codex. It helps you run that experiment on your own watches and see where the evidence runs out.
+TickCheck is a skill for ChatGPT and Codex. It helps you run that experiment on your own watches and see where the evidence runs out.
 
-**[Download the skill](packages/watch-check.zip?raw=1)** · [Review the instructions and code](plugins/watch-check/skills/watch-check) · [Try the prompt without installing](#try-it-without-installing)
+**[Download the skill](packages/tickcheck.zip?raw=1)** · [Review the instructions and code](plugins/tickcheck/skills/tickcheck) · [Try the prompt without installing](#try-it-without-installing)
 
 ## Install in ChatGPT
 
 Choose **one** route. Review the files before uploading. The downloads contain the workflow and Python helpers. They contain no watch recordings, account credentials or external service connections.
 
-1. Download [watch-check.zip](packages/watch-check.zip?raw=1) and leave it zipped. GitHub's green Code menu downloads the entire repository, which has a different layout.
+1. Download [tickcheck.zip](packages/tickcheck.zip?raw=1) and leave it zipped. GitHub's green Code menu downloads the entire repository, which has a different layout.
 2. In ChatGPT, open **Plugins → Skills → Add → Upload from your computer**. Choose the skill ZIP and follow the review and installation prompts.
-3. Start a new chat. Attach your recording if supported, or add timestamped stills or paired readings. Ask **“Use Watch Check to test my watch. Show me which results I can verify.”**
+3. Start a new chat. Attach your recording if supported, or add timestamped stills or paired readings. Ask **“Use TickCheck to test my watch. Show me which results I can verify.”**
 
-**If you have Add ZIP file under Plugins instead**, download [watch-check-plugin.zip](packages/watch-check-plugin.zip?raw=1). In ChatGPT on the web, open **Plugins → Add ZIP file** and choose that archive. It packages the same skill as a plugin. Manual uploads are copies. Download a newer version to update.
+**If you have Add ZIP file under Plugins instead**, download [tickcheck-plugin.zip](packages/tickcheck-plugin.zip?raw=1). In ChatGPT on the web, open **Plugins → Add ZIP file** and choose that archive. It packages the same skill as a plugin. Manual uploads are copies. Download a newer version to update.
 
 Availability depends on plan, workspace settings and permissions. A skill cannot grant access to video, audio, metadata or code execution. See OpenAI's [Skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [plugin upload instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
@@ -43,20 +43,20 @@ The result distinguishes observations, assumptions and projections. Two checks f
 
 ## GitHub installation for teams and Codex
 
-**ChatGPT workspace admins** can [import a GitHub marketplace](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github). Use this repository's root URL as the source and leave Path empty. Review the Watch Check plugin and select the audience. A GitHub URL by itself does not install a skill in a personal chat.
+**ChatGPT workspace admins** can [import a GitHub marketplace](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github). Use this repository's root URL as the source and leave Path empty. Review the TickCheck plugin and select the audience. A GitHub URL by itself does not install a skill in a personal chat.
 
 **Codex users** can run these commands from a local clone of this repository with a CLI that supports plugins.
 
 ```sh
 codex plugin marketplace add .
-codex plugin add watch-check@watch-check-tools
+codex plugin add tickcheck@tickcheck-tools
 ```
 
-Start a new session and ask `Use $watch-check to inspect my recording.` See [OpenAI's plugin guide](https://developers.openai.com/codex/plugins/build).
+Start a new session and ask `Use $tickcheck to inspect my recording.` See [OpenAI's plugin guide](https://developers.openai.com/codex/plugins/build).
 
 ## Inspect or reproduce the analysis
 
-The [skill](plugins/watch-check/skills/watch-check/SKILL.md) describes the decisions. The [timing guide](plugins/watch-check/skills/watch-check/phase.md) explains why a repeating signal can mislead you. The helpers run on local files. They do not call a hosted watch analysis service.
+The [skill](plugins/tickcheck/skills/tickcheck/SKILL.md) describes the decisions. The [timing guide](plugins/tickcheck/skills/tickcheck/phase.md) explains why a repeating signal can mislead you. The helpers run on local files. They do not call a hosted watch analysis service.
 
 For local development, use Python 3.10+ in a virtual environment. Only the timing arithmetic and package builder work with the standard library alone. Install the optional media dependencies for the other scripts and tests.
 
@@ -69,7 +69,7 @@ python build.py
 The builder writes two archives and checksums to `packages/`. For an example using a local recording, run the following from the repository root. Use a new output directory.
 
 ```sh
-python plugins/watch-check/skills/watch-check/scripts/evidence.py clip.mov evidence --audio
+python plugins/tickcheck/skills/tickcheck/scripts/evidence.py clip.mov evidence --audio
 ```
 
 This extracts three images, their presentation times, selected time metadata and two audio energy traces when audio is readable. The optional fixed crop mode measures image changes within a selected area. Human or model review is still needed to identify the correct hand, confirm alignment, and assign a sound to a watch. Zoom, reflections and background noise can invalidate a result.

@@ -1,4 +1,4 @@
-"""Watch Check. Reference arithmetic only. No network access or dependencies."""
+"""TickCheck. Reference arithmetic only. No network access or dependencies."""
 import argparse
 import json
 import math

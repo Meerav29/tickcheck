@@ -5,8 +5,8 @@ from hashlib import sha256
 
 base = Path(__file__).resolve().parent
 out = base / "packages"
-plugin = base / "plugins" / "watch-check"
-skill = plugin / "skills" / "watch-check"
+plugin = base / "plugins" / "tickcheck"
+skill = plugin / "skills" / "tickcheck"
 include = ["SKILL.md", "phase.md", "agents/openai.yaml",
            "scripts/evidence.py", "scripts/phase.py", "scripts/timing.py"]
 
@@ -27,7 +27,7 @@ def build(filename, files, root):
 if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     files = [skill / name for name in include]
-    hashes = [build("watch-check.zip", files, skill.parent),
-              build("watch-check-plugin.zip", [plugin / "plugin.json", *files], plugin)]
+    hashes = [build("tickcheck.zip", files, skill.parent),
+              build("tickcheck-plugin.zip", [plugin / "plugin.json", *files], plugin)]
     (out / "SHA256SUMS").write_bytes(("\n".join(hashes)+"\n").encode())
     print(*hashes, sep="\n")
