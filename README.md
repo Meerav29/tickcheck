@@ -1,77 +1,52 @@
 # TickCheck
 
-Can a short video tell you how much time a watch loses in a day?
+**Your watch is 10 seconds behind. Is it losing time, or did you set it that way?**
 
-I tried it with three watches on a table. The tricky part was separating the time each watch showed, how much it gained or lost during the recording, and what that might mean over a full day.
+TickCheck helps you check a watch in ChatGPT or Codex. Share a video, photos, or two readings taken against the same clock. You’ll get a table of readings and an explanation of what you can verify.
 
-TickCheck is a skill for ChatGPT and Codex. It helps you run that experiment on your own watches and see where the evidence runs out.
+**[Download TickCheck](packages/tickcheck.zip?raw=1)** · [Try it without installing](#try-it-without-installing) · [Set up Codex](docs/setup.md#codex)
 
-**[Download the skill](packages/tickcheck.zip?raw=1)** · [Review the instructions and code](plugins/tickcheck/skills/tickcheck) · [Try the prompt without installing](#try-it-without-installing)
+![Opening readings from the original test. The MoonSwatch was 10 seconds behind, the HMT was 46 seconds ahead, and the Seiko was 38 seconds behind.](docs/images/watch-readings.png)
+
+*In my original test report, the colored lines point to the seconds hands. Look for the small dial at six on the MoonSwatch.*
 
 ## Install in ChatGPT
 
-Choose **one** route. Review the files before uploading. The downloads contain the workflow and Python helpers. They contain no watch recordings, account credentials or external service connections.
+1. Download [tickcheck.zip](packages/tickcheck.zip?raw=1) and leave it zipped.
+2. Open **Plugins → Skills → Add → Upload from your computer**. Select the ZIP and follow the prompts.
+3. Start a new chat, attach your recording or photos, and try this prompt.
 
-1. Download [tickcheck.zip](packages/tickcheck.zip?raw=1) and leave it zipped. GitHub's green Code menu downloads the entire repository, which has a different layout.
-2. In ChatGPT, open **Plugins → Skills → Add → Upload from your computer**. Choose the skill ZIP and follow the review and installation prompts.
-3. Start a new chat. Attach your recording if supported, or add timestamped stills or paired readings. Ask **“Use TickCheck to test my watch. Show me which results I can verify.”**
+> Use TickCheck to tell me whether my watch is gaining or losing time. Show me the readings and explain anything you’re unsure about.
 
-**If you have Add ZIP file under Plugins instead**, download [tickcheck-plugin.zip](packages/tickcheck-plugin.zip?raw=1). In ChatGPT on the web, open **Plugins → Add ZIP file** and choose that archive. It packages the same skill as a plugin. Manual uploads are copies. Download a newer version to update.
-
-Availability depends on plan, workspace settings and permissions. A skill cannot grant access to video, audio, metadata or code execution. See OpenAI's [Skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [plugin upload instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+If your menu says **Plugins → Add ZIP file**, use the [plugin ZIP](packages/tickcheck-plugin.zip?raw=1) instead. [Missing both options?](docs/setup.md)
 
 ## Try it without installing
 
-Paste this with your evidence into a chat. It gives you the workflow without the bundled scripts.
+Paste this example into a chat. You don’t need a video.
 
-> Check my analog watches from left to right. Tell me which images, timestamps, audio and metadata you actually accessed. Identify each watch and movement only as far as the evidence allows. Find the running seconds hand. Read the start, middle and last available frame and give the actual timestamps. State the time reference and any assumptions. If there's no reliable reference, leave absolute offsets unknown. Separate current offset from change in offset. Use the audio and hand motion independently where possible. Show the math, uncertainty and what could make each number wrong. If the change is too small to resolve, say so. Label any daily estimate as a projection and explain how to check it. Finish with a table of watch, movement, offset, seconds per day and confidence.
+> Yesterday at noon my watch read 11:59:50. Today at noon it read 11:59:53. I used the same reference clock both times. Did my watch gain or lose time?
 
-### A quick test with no video
+**It gained 3 seconds.** A watch can be behind and still run fast.
 
-> At 12:00:00 on my reference clock, my watch read 11:59:50. At 12:00:00 the next day, it read 11:59:53. My total uncertainty in the change is one second. Was it gaining or losing time?
+| When | Reference clock | Watch | Difference |
+| --- | --- | --- | --- |
+| Yesterday | 12:00:00 | 11:59:50 | 10 seconds behind |
+| Today | 12:00:00 | 11:59:53 | 7 seconds behind |
 
-In this synthetic example the watch starts 10 seconds behind and ends 7 seconds behind. It **gained 3 seconds** in that day, with a stated uncertainty of one second. Try removing the second reading. The starting offset alone tells you nothing about the rate.
+## What the video showed
 
-## Record a useful test
+I filmed three watches for two and a half minutes. There was no clock in the shot, so I used the file’s creation time to estimate the starting offsets. My Seiko was 38 seconds behind. Was it still losing time?
 
-- Keep the phone steady. Show the entire dial, keep reflections off the hands and use a quiet room. For audio comparisons, record each watch separately as well.
-- If you want an absolute offset, put a synchronized clock with seconds in view, or write down the exact reference reading at an identifiable frame. Check time zones. The creation tag is only a possible starting point.
-- Use an original, continuous recording. Keep private conversations out of it. Review location metadata before uploading and supply the reference separately if you remove it.
-- Repeat the check against the same independent clock a day later. Note whether you wore the watch, wound it or left it flat.
+![The Seiko’s blue line slopes down as its ticks arrive later. The HMT gains a little time, and the MoonSwatch stays close to zero.](docs/images/tick-drift.png)
 
-The result distinguishes observations, assumptions and projections. Two checks from one recording can share a clock error. The skill can decline a rate even when the dial is perfectly legible.
+Yes. The blue line slopes down because the Seiko’s ticks arrived later and later. I checked the hands with the sound off and saw the same trend. Both checks used the phone’s clock.
 
-## GitHub installation for teams and Codex
+**The daily rates are projections.** The MoonSwatch’s line is so close to flat that I couldn’t tell which way it was drifting.
 
-**ChatGPT workspace admins** can [import a GitHub marketplace](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github). Use this repository's root URL as the source and leave Path empty. Review the TickCheck plugin and select the audience. A GitHub URL by itself does not install a skill in a personal chat.
+## How to record your watch
 
-**Codex users** can run these commands from a local clone of this repository with a CLI that supports plugins.
+- Keep your phone steady. Show the whole dial and a reliable clock with seconds.
+- To hear the ticks, record one watch at a time in a quiet room.
+- For a daily result, take two photos 24 hours apart without resetting the watch. Include the reference clock in both.
 
-```sh
-codex plugin marketplace add .
-codex plugin add tickcheck@tickcheck-tools
-```
-
-Start a new session and ask `Use $tickcheck to inspect my recording.` See [OpenAI's plugin guide](https://developers.openai.com/codex/plugins/build).
-
-## Inspect or reproduce the analysis
-
-The [skill](plugins/tickcheck/skills/tickcheck/SKILL.md) describes the decisions. The [timing guide](plugins/tickcheck/skills/tickcheck/phase.md) explains why a repeating signal can mislead you. The helpers run on local files. They do not call a hosted watch analysis service.
-
-For local development, use Python 3.10+ in a virtual environment. Only the timing arithmetic and package builder work with the standard library alone. Install the optional media dependencies for the other scripts and tests.
-
-```sh
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python build.py
-```
-
-The builder writes two archives and checksums to `packages/`. For an example using a local recording, run the following from the repository root. Use a new output directory.
-
-```sh
-python plugins/tickcheck/skills/tickcheck/scripts/evidence.py clip.mov evidence --audio
-```
-
-This extracts three images, their presentation times, selected time metadata and two audio energy traces when audio is readable. The optional fixed crop mode measures image changes within a selected area. Human or model review is still needed to identify the correct hand, confirm alignment, and assign a sound to a watch. Zoom, reflections and background noise can invalidate a result.
-
-[Review the packaged files](packages/) · [Check the tests](tests/test_watch.py)
+[Read the skill](plugins/tickcheck/skills/tickcheck/SKILL.md) · [See how the timing works](plugins/tickcheck/skills/tickcheck/phase.md) · [Developer guide](docs/setup.md#run-the-tools-locally)
