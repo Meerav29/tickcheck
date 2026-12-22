@@ -1,6 +1,6 @@
 # TickCheck
 
-[![Watch the TickCheck launch video](docs/images/tickcheck-cover.jpg)](https://cdn.jsdelivr.net/gh/Meerav29/tickcheck@203501f/docs/video/tickcheck-launch.mp4)
+[![Play the 12-second TickCheck launch video](docs/images/tickcheck-play.jpg)](https://cdn.jsdelivr.net/gh/Meerav29/tickcheck@203501f/docs/video/tickcheck-launch.mp4)
 
 [Watch the 12-second launch video](https://cdn.jsdelivr.net/gh/Meerav29/tickcheck@203501f/docs/video/tickcheck-launch.mp4) · Turn on sound to hear the watches tick.
 
