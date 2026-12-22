@@ -1,5 +1,9 @@
 # TickCheck
 
+[![Watch the TickCheck launch video](docs/images/tickcheck-cover.jpg)](https://cdn.jsdelivr.net/gh/Meerav29/tickcheck@203501f/docs/video/tickcheck-launch.mp4)
+
+[Watch the 12-second launch video](https://cdn.jsdelivr.net/gh/Meerav29/tickcheck@203501f/docs/video/tickcheck-launch.mp4) · Turn on sound to hear the watches tick.
+
 **Your watch is 10 seconds behind. Is it losing time, or did you set it that way?**
 
 TickCheck helps you check a watch in ChatGPT or Codex. Share a video, photos, or two readings taken against the same clock. You’ll get a table of readings and an explanation of what you can verify.
